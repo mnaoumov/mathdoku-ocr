@@ -1,7 +1,7 @@
 [project]
-name = "mathdoku-ocr-slides-generator"
+name = "mathdoku-ocr"
 version = "0.2.0"
-description = "OCR tool for Mathdoku puzzles"
+description = "OCR a Mathdoku puzzle screenshot into a YAML puzzle spec"
 requires-python = ">=3.10"
 dependencies = [
     "opencv-python",
@@ -27,5 +27,6 @@ test = "pytest {args}"
 
 [dependency-groups]
 dev = [
+    "jsonschema>=4.26.0",
     "pytest-sugar>=1.1.1",
 ]

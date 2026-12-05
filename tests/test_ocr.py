@@ -1,7 +1,7 @@
 """
 Unit tests for OCR Mathdoku puzzle recognition.
 
-Tests compare OCR output against ground truth YAML files in ocr/tests/fixtures/.
+Tests compare OCR output against ground truth YAML files in tests/fixtures/.
 Run with: uv run pytest
 """
 from __future__ import annotations
@@ -12,6 +12,7 @@ from pathlib import Path
 import yaml
 
 from ocr_mathdoku import ocr_mathdoku
+from tests.test_schema import schema_errors
 
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
@@ -100,7 +101,9 @@ def test_ocr_fixture(name: str, img_path: Path, yaml_path: Path):
     # Load expected
     expected = load_expected(yaml_path)
 
-    errors = compare_puzzles(actual, expected)
+    # What the OCR writes must keep to the puzzle YAML contract
+    errors = [f"Schema: {e}" for e in schema_errors(actual)]
+    errors += compare_puzzles(actual, expected)
 
     if errors:
         # Format detailed error message
